@@ -1162,7 +1162,7 @@ const STK=(()=>{const sh=.55,sq=.36,CX=380,LX=770,FIT=640,BASE=700,GAP=34,TH=9,T
  const svg=$('#stk');let s=SC[1],n=0,raf=0,fade=1;
  const P=(X,Y,cx,cy,k)=>[cx+(X+Y*sh)*k,cy-Y*sq*k];
  const poly=(x0,y0,x1,y1,cy,k,st,dy=0)=>`<polygon points="${[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(([X,Y])=>{const q=P(X,Y,CX,cy,k);return q[0].toFixed(1)+','+(q[1]+dy).toFixed(1)}).join(' ')}" style="${st}"/>`;
- function draw(){let y=BASE,g=`<path d="M${CX} ${BASE+20} V40" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 8"/>`,lab=[];
+ function draw(){let y=BASE,g=`<path d="M${CX} ${BASE+20} V104" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 8"/>`,lab=[];
   const H=[];for(let i=0;i<n;i++){const half=Math.max(L[i].d*sq*s/2,14);H.push(half);y-=TH+2*half+GAP}
   y=BASE-Math.max(0,(y+GAP-TOP)/2);
   for(let i=0;i<n;i++){const l=L[i],half=H[i],cy=y-TH-half;y=cy-half-GAP;
@@ -1174,7 +1174,7 @@ const STK=(()=>{const sh=.55,sq=.36,CX=380,LX=770,FIT=640,BASE=700,GAP=34,TH=9,T
   // labels: keep at least 40px apart, newest on top
   for(let j=lab.length-2;j>=0;j--)if(lab[j].y<lab[j+1].y+66)lab[j].y=lab[j+1].y+66;
   lab.forEach(o=>{const l=L[o.i],ly=o.y;g+=`<g style="opacity:${o.op}"><path d="M${(o.ex+12).toFixed(1)} ${o.y.toFixed(1)} L${LX-14} ${ly.toFixed(1)}" stroke="var(--mute)" stroke-width="1.5"/><text x="${LX}" y="${(ly+2).toFixed(1)}" font-size="31" style="font-weight:700">${esc(l.n)}</text><text x="${LX}" y="${(ly+30).toFixed(1)}" font-size="24" style="fill:var(--mute)">${esc(l.sub)}</text></g>`});
-  g+=`<text x="30" y="34" font-size="26" style="fill:var(--mute)">One scale within each step — the camera pulls back at every click. Read the bar.</text><text x="30" y="68" font-size="24" style="fill:var(--mute)">← west: holy of holies · east: entrance →</text>`;
+  if(n>=4)g+=`<g style="opacity:${fade}"><text x="30" y="38" font-size="30" style="fill:var(--ink)">Ezekiel and the Temple Scroll: too large for the Jerusalem Temple courts</text><text x="30" y="84" font-size="35" style="fill:var(--blue);font-weight:700">A wider purpose: that all peoples may encounter God</text></g>`;
   // scale bar: 100 cubits at current scale
   const bw=100*s;g+=`<g transform="translate(40 728)"><path d="M0 0 H${bw.toFixed(1)}" stroke="var(--red)" stroke-width="6"/><path d="M0 -10 V10 M${bw.toFixed(1)} -10 V10" stroke="var(--red)" stroke-width="3"/><text x="${(bw+14).toFixed(1)}" y="9" font-size="28" style="fill:var(--red);font-weight:700">100 cubits</text></g>`;
   svg.innerHTML=g}
