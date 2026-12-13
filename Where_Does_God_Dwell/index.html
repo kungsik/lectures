@@ -360,6 +360,10 @@ body.ui #bar,#bar:focus-within{opacity:1}
   <p style="font-size:34px;color:#cbbfae;margin:0">Kyoungsik Kim · Methodist Theological University</p>
   <p style="font-size:30px;color:#ab9d8b;margin:10px 0 0">Lecture at Hanshin University</p>
  </div>
+ <a class="cover-qr" href="https://kungsik.github.io/lectures/Where_Does_God_Dwell/">
+  <img src="media/lecture-qr.png" width="410" height="410" alt="">
+  Open slides on your device
+ </a>
  <div class="z intro" data-step="1">
   <img src="media/profile.jpg" alt="Kyoungsik Kim" width="480" height="614">
   <div class="itx">
@@ -374,6 +378,10 @@ body.ui #bar,#bar:focus-within{opacity:1}
  </div>
  <style>
  #cover .main{transition:opacity .8s}#cover.s1 .main{opacity:0}
+ #cover .cover-qr{position:absolute;top:125px;right:120px;z-index:3;display:grid;gap:12px;text-align:center;font-size:32px;font-weight:700;color:#fff;text-shadow:0 2px 8px #000}
+ #cover .cover-qr img{display:block;image-rendering:pixelated}
+ #cover .cover-qr:focus-visible{outline:4px solid #82b3df;outline-offset:8px}
+ #cover.s1 .cover-qr{visibility:hidden}
  #cover .intro{position:absolute;inset:0;display:flex;align-items:center;gap:90px;padding:0 120px;pointer-events:none}
  #cover .intro img{flex:none;width:480px;height:614px;object-fit:cover;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
  #cover .itx{max-width:1180px}
