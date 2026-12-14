@@ -1236,7 +1236,8 @@ function apply(entering=false){const s=S[cur];
  }
  HOOK[s.id]?.(step);ui()}
 function vids(s){s.querySelectorAll('video[data-src]').forEach(v=>{if(!v.getAttribute('src')){v.addEventListener('loadeddata',()=>s.classList.add('hasvid'),{once:true});v.addEventListener('error',()=>s.classList.add('novid'),{once:true});v.src=v.dataset.src}
- if(v.dataset.after){const pv=s.querySelector(v.dataset.after);if(pv&&!pv._seq){pv._seq=1;pv.addEventListener('ended',()=>{s.classList.add('seqb');startVideo(v)})}
+ if(v.dataset.after){const pv=s.querySelector(v.dataset.after);if(pv&&!pv._seq){pv._seq=1;pv.addEventListener('ended',()=>{clearTimeout(pv._hold);pv._hold=setTimeout(()=>{if(!s.classList.contains('active'))return;s.classList.add('seqb');startVideo(v)},5000)})}
+  clearTimeout(pv&&pv._hold);
   s.classList.remove('seqb');try{v.pause();v.currentTime=0}catch(e){}return}
  if(!v.hasAttribute('data-play-step')) startVideo(v)})}
 function startVideo(v){
